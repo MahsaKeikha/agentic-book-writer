@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from agents.base import BaseAgent, AgentResult
 from tools.outline_tools import parse_outline, get_chapter_outline, mark_chapter_status
-from tools.file_tools import read_file
 
 
 SYSTEM = """You are the Outline agent for a technical book.
@@ -32,7 +31,9 @@ class OutlineAgent(BaseAgent):
                 f"Review chapter {chapter_id} ({ch.title}).\n"
                 f"Status: {ch.status}\n"
                 f"Sections:\n"
-                + "\n".join(f"- {s.section_id} {s.title} — {s.purpose}" for s in ch.sections)
+                + "\n".join(
+                    f"- {s.section_id} {s.title} — {s.purpose}" for s in ch.sections
+                )
                 + "\n\nReport gaps, ordering issues, and whether status should change."
             )
             resp = self._complete(SYSTEM, user)

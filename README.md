@@ -165,7 +165,7 @@ Exact output behavior depends on the configured mode and project files.
 Clone the repository and run the included sample chapter in offline mode:
 
 ```bash
-python run_chapter.py --chapter 10 --mode offline
+python run_chapter.py --chapter 10 --offline
 ```
 
 Offline mode uses deterministic stand-ins so the orchestration and tool flow can be studied without requiring an external model provider.

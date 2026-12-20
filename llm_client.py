@@ -5,9 +5,9 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass
-from typing import List, Dict, Any, Optional
+from typing import Dict, Optional
 
-from config import AgentConfig, DEFAULT_MODEL, MAX_TOKENS, TEMPERATURE
+from config import AgentConfig, DEFAULT_MODEL, MAX_TOKENS
 
 
 @dataclass
@@ -27,11 +27,14 @@ class LLMClient:
 
     def __init__(self, config: AgentConfig):
         self.config = config
-        self.offline = config.offline or not (config.api_key or os.getenv("ANTHROPIC_API_KEY"))
+        self.offline = config.offline or not (
+            config.api_key or os.getenv("ANTHROPIC_API_KEY")
+        )
         self._client = None
         if not self.offline:
             try:
                 import anthropic
+
                 key = config.api_key or os.getenv("ANTHROPIC_API_KEY")
                 self._client = anthropic.Anthropic(api_key=key)
             except Exception:
@@ -60,7 +63,9 @@ class LLMClient:
     ) -> LLMResponse:
         model = model or self.config.model or DEFAULT_MODEL
         max_tokens = max_tokens or self.config.max_tokens or MAX_TOKENS
-        temperature = temperature if temperature is not None else self.config.temperature
+        temperature = (
+            temperature if temperature is not None else self.config.temperature
+        )
         msg = self._client.messages.create(
             model=model,
             max_tokens=max_tokens,

@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 from config import OUTLINE_PATH
 
@@ -34,8 +33,10 @@ def parse_outline(text: Optional[str] = None) -> List[ChapterSpec]:
     - 10.1 What Is an AI Agent? — Define agent vs single call
     - 10.2 Anatomy — Components of an agent
     """
-    raw = text if text is not None else (
-        OUTLINE_PATH.read_text(encoding="utf-8") if OUTLINE_PATH.exists() else ""
+    raw = (
+        text
+        if text is not None
+        else (OUTLINE_PATH.read_text(encoding="utf-8") if OUTLINE_PATH.exists() else "")
     )
     chapters: List[ChapterSpec] = []
     current: Optional[ChapterSpec] = None
@@ -73,7 +74,9 @@ def parse_outline(text: Optional[str] = None) -> List[ChapterSpec]:
     return chapters
 
 
-def get_chapter_outline(chapter_id: str, text: Optional[str] = None) -> Optional[ChapterSpec]:
+def get_chapter_outline(
+    chapter_id: str, text: Optional[str] = None
+) -> Optional[ChapterSpec]:
     cid = chapter_id if chapter_id.startswith("ch") else f"ch{chapter_id}"
     for ch in parse_outline(text):
         if ch.chapter_id == cid or ch.chapter_id == f"ch{chapter_id}":

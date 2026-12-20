@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import List
 
-from config import CHAPTERS_DIR, NOTES_DIR, BOOK_ROOT
+from config import CHAPTERS_DIR, BOOK_ROOT
 
 
 def read_file(path: str | Path) -> str:

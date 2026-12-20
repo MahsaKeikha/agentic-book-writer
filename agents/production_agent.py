@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from pathlib import Path
 
 from agents.base import BaseAgent, AgentResult
 from tools.outline_tools import mark_chapter_status, parse_outline
@@ -33,7 +32,11 @@ class ProductionAgent(BaseAgent):
             status_lines.append(f"- {ch.chapter_id}: {ch.status} ({ch.title})")
 
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        toc_stub = "# Generated TOC stub\n\n" + "\n".join(status_lines) + f"\n\n_Updated {stamp}_\n"
+        toc_stub = (
+            "# Generated TOC stub\n\n"
+            + "\n".join(status_lines)
+            + f"\n\n_Updated {stamp}_\n"
+        )
         toc_path = BOOK_ROOT / "exports" / "TOC_STUB.md"
         write_file(toc_path, toc_stub)
 

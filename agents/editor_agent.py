@@ -5,8 +5,6 @@ from __future__ import annotations
 from agents.base import BaseAgent, AgentResult
 from tools.checklist_tools import load_checklist, run_checklist, checklist_report
 from tools.diff_tools import simple_diff_summary
-from tools.file_tools import write_file
-from config import CHECKLISTS_DIR
 
 
 SYSTEM = """You are the Editor agent for a technical book.
@@ -22,7 +20,9 @@ Output:
 class EditorAgent(BaseAgent):
     name = "editor"
 
-    def run(self, chapter_id: str, checklist_name: str = "edit_pass.md", **kwargs) -> AgentResult:
+    def run(
+        self, chapter_id: str, checklist_name: str = "edit_pass.md", **kwargs
+    ) -> AgentResult:
         result = AgentResult(ok=True, output="")
         before = self.memory.read_chapter(chapter_id)
         if not before:

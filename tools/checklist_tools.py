@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
 from typing import List, Optional
 
 from config import CHECKLISTS_DIR
@@ -57,7 +56,11 @@ def run_checklist(
     out = []
     for item in items:
         note = auto_notes.get(item.id, item.note)
-        out.append(CheckItem(id=item.id, text=item.text, done=item.done or bool(note), note=note))
+        out.append(
+            CheckItem(
+                id=item.id, text=item.text, done=item.done or bool(note), note=note
+            )
+        )
     return out
 
 

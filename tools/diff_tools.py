@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import difflib
-from typing import List
 
 
 def simple_diff_summary(before: str, after: str, context_lines: int = 1) -> str:
